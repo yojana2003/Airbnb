@@ -25,7 +25,7 @@ const Nav = () => {
     const handleLogOut =async () =>{
         try {
             let result = await axios.post(serverUrl + "/api/auth/logout",
-                {withcredentials:true}
+                {withCredentials:true}
             )
             console.log(result)
         } catch (error) {
@@ -35,7 +35,7 @@ const Nav = () => {
 
     return (
         <div>
-            <div className='w-full min-h-[80px] border-b-[1px] border-[#dcdcdc] px-[40px] flex items-center justify-between'>
+            <div className='w-full min-h-[80px] border-b-[1px] border-[#dcdcdc] px-[40px] flex items-center justify-between md:px-[40px]'>
                 <div>
                     <img src={logo} alt="" className=' w-[130px] ' />
                 </div>

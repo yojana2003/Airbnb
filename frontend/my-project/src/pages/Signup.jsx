@@ -2,7 +2,7 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { useContext } from 'react';
-import {AuthDataContext} from "../Context/AuthContext"
+import { AuthDataContext } from "../Context/AuthContext"
 import { useState } from 'react'
 import axios from "axios"
 
@@ -10,23 +10,24 @@ import axios from "axios"
 const Signup = () => {
 
     let navigate = useNavigate()
-    let {serverUrl} = useContext(AuthDataContext)
-    let [name,setName]= useState("")
-    let [email,setEmail]= useState("")
-    let [password, setPassword]= useState("")
+    let { serverUrl } = useContext(AuthDataContext)
+    let [name, setName] = useState("")
+    let [email, setEmail] = useState("")
+    let [password, setPassword] = useState("")
 
-    const handleSignup = async (e) =>{
+    const handleSignup = async (e) => {
         e.preventDefault()
 
         try {
-            let result =await axios.post(serverUrl + "/api/auth/signup",{
+            let result = await axios.post(serverUrl + "/api/auth/signup", {
                 name,
-                email,
+                email, 
                 password
-            },{withCredentials:true})
+            }, { withCredentials: true })
             console.log(result)
         } catch (error) {
-            console.log(error)
+            console.log("Status:", error.response?.status);
+            console.log("Response:", error.response?.data);
         }
     }
 
@@ -45,20 +46,20 @@ const Signup = () => {
 
                 <div className='w-[90%] flex items-start justify-start flex-col gap-2.5 mt-7.5'>
                     <label htmlFor="name" className='tex-[20px]'>UserName</label>
-                    <input type="text" id="name" className='w-[90%] h-10 border-2 border-[#555656] rounded-lg text-[18px] px-5' 
-                    required onChange={(e)=>setName(e.target.value)} value = {name}/>
+                    <input type="text" id="name" className='w-[90%] h-10 border-2 border-[#555656] rounded-lg text-[18px] px-5'
+                        required onChange={(e) => setName(e.target.value)} value={name} />
                 </div>
 
                 <div className='w-[90%] flex items-start justify-start flex-col gap-2.5 '>
                     <label htmlFor="email" className='tex-[20px]'>Email</label>
                     <input type="text" id="email" className='w-[90%] h-10 border-2 border-[#555656] rounded-lg text-[18px] px-5'
-                    required onChange={(e)=>setEmail(e.target.value)} value = {email} />
+                        required onChange={(e) => setEmail(e.target.value)} value={email} />
                 </div>
 
                 <div className='w-[90%] flex items-start justify-start flex-col gap-2.5' >
                     <label htmlFor="Password" className='tex-[20px]'>Password</label>
-                    <input type="password" id="Password" className='w-[90%] h-10 border-2 border-[#555656] rounded-lg text-[18px] px-5' 
-                    required onChange={(e)=>setPassword(e.target.value)} value = {password}/>
+                    <input type="password" id="Password" className='w-[90%] h-10 border-2 border-[#555656] rounded-lg text-[18px] px-5'
+                        required onChange={(e) => setPassword(e.target.value)} value={password} />
                 </div>
 
                 <button className='px-12 py-2.5 bg-[red] text-[white] text-[18px] md:px-25 rounded-lg cursor-pointer mt-5'>SignUp</button>

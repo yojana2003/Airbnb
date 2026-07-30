@@ -5,6 +5,7 @@ import authRouter from "./routes/auth.routes.js";
 import cookieParser from "cookie-parser";
 dotenv.config()
 import cors from "cors"
+import userRoute from "./routes/user.route.js";
 
 let port = process.env.PORT || 6000;
 let app = express();
@@ -17,6 +18,7 @@ app.use(cors({
 }))
 
 app.use("/api/auth", authRouter)
+app.use("/api/user",userRoute)
 
 // app.get("/",(res,req)=>{
 //     res.setEncoding("hello")

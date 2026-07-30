@@ -5,11 +5,13 @@ import { useContext } from 'react';
 import { AuthDataContext } from '../Context/AuthContext';
 import { useState } from 'react';
 import axios from 'axios';
+import { userDataContext } from '../Context/UserContext';
 
 const Login = () => {
 
     let navigate = useNavigate()
     let {serverUrl} = useContext(AuthDataContext)
+    let {userData, setUserData} = useContext(userDataContext)
     let[email, setEmail] =useState("")
     let[password, setPassword] =useState("")
 
@@ -22,6 +24,8 @@ const Login = () => {
                     email,
                     password
                 },{withCredentials:true})
+                setUserData(result.data)
+                navigate("/")
                 console.log(result)
             } catch (error) {
                 console.log(error.response?.data)
